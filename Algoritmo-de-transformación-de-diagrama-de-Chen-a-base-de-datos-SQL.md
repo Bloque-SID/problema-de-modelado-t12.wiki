@@ -1,3 +1,7 @@
+## Algoritmo de transformación
+![Algoritmo de transformación](https://user-images.githubusercontent.com/94185672/234413685-164dfa6c-bb66-4920-a68e-af9e1b39864a.png)
+
+# Algoritmo aplicado paso a paso al diagrama de Chen diseñado
 ## Paso 1
 * ![Paso 1.1](https://user-images.githubusercontent.com/94185672/233879558-a4157b0e-0e34-4f81-9bef-56b4e18d27b1.jpeg)
 * ![Paso 1.2](https://user-images.githubusercontent.com/94185672/233879593-8d91d490-ec8e-4eff-bb82-bc14138a098f.jpeg)
