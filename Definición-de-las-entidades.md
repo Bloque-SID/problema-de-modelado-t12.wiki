@@ -9,8 +9,6 @@
 | Nombre | 50     | VARCHAR2     | Nombre del personaje, no puede ser nulo |
 | IdPersonaje | 10 | NUMBER       | Identificador único del personaje, no puede ser nulo |
 | IdRazaPersonaje | 10 | NUMBER   | Identificador único de la raza del personaje, no puede ser nulo |
-    
-La tabla Personaje tiene una clave primaria compuesta por el campo IdPersonaje, y también una clave foránea llamada FK_Personaje_Raza que referencia a la tabla RazaPersonaje a través del campo IdRazaPersonaje.
 
 |Nombre|Habilidad|
 |--|--|
