@@ -2872,3 +2872,307 @@ INSERT INTO RealizarMision (IdPersonaje, IdMision, IdObjetivo, FechaRealizacion)
 INSERT INTO RealizarMision (IdPersonaje, IdMision, IdObjetivo, FechaRealizacion) VALUES (33, 5, 18, '2022-01-15');
 
 INSERT INTO RealizarMision (IdPersonaje, IdMision, IdObjetivo, FechaRealizacion) VALUES (34, 4, 18, '2022-01-15');
+## Prompt
+Genera la documentación de la entidad correspondiente a:
+CREATE TABLE RazaMonstruo (
+    IdRazaMonstruo NUMBER(10) PRIMARY KEY,
+    Nombre VARCHAR2(50) NOT NULL
+);
+
+DOCUMENTACIÓN DE LA ENTIDAD "RAZAMONSTRUO"
+
+La entidad "RazaMonstruo" se refiere a las diferentes razas de monstruos que existen en un juego. Cada raza está identificada por un IdRazaMonstruo único y un Nombre descriptivo.
+
+Los atributos de la entidad son:
+
+IdRazaMonstruo: número entero de 10 dígitos que sirve como identificador único de cada raza de monstruo. Es un atributo obligatorio y clave primaria (PRIMARY KEY).
+Nombre: cadena de caracteres de longitud máxima de 50 caracteres que describe el nombre de la raza del monstruo. Es un atributo obligatorio (NOT NULL).
+La tabla "RazaMonstruo" está compuesta por los siguientes campos:
+
+IdRazaMonstruo: NUMBER(10)
+Definido como clave primaria (PRIMARY KEY)
+Nombre: VARCHAR2(50)
+Definido como no nulo (NOT NULL)
+La clave primaria se utiliza para garantizar la unicidad de cada registro de la tabla, mientras que la restricción NOT NULL garantiza que el atributo "Nombre" siempre tendrá un valor.
+
+La tabla "RazaMonstruo" puede ser consultada y modificada mediante sentencias SQL como SELECT, INSERT, UPDATE y DELETE.
+
+
+
+
+
+## Prompt
+
+2 / 2
+
+Que tipo de entidad es debil, secundaria o fundamental
+La entidad "RazaMonstruo" parece ser una entidad fundamental, ya que tiene un identificador único "IdRazaMonstruo" que se utiliza como clave primaria para identificar cada registro en la tabla. Además, esta entidad parece no depender de ninguna otra entidad para existir.
+
+
+
+
+
+## Prompt
+
+2 / 2
+
+Genera la documentación de la entidad correspondiente a:
+CREATE TABLE RazaMonstruo (
+    IdRazaMonstruo NUMBER(10) PRIMARY KEY,
+    Nombre VARCHAR2(50) NOT NULL
+); en markdown en tablas |Campo|Tamaño|Tipo de dato|Descripción|
+|--|--|--|--|
+Campo	Tamaño	Tipo de dato	Descripción
+IdRazaMonstruo	10	NUMBER	Identificador único de la raza de monstruo
+Nombre	50	VARCHAR2	Nombre de la raza del monstruo, no nulo
+
+
+
+
+## Prompt
+Genera la documentación de la entidad correspondiente a:
+CREATE TABLE RazaPersonaje (
+    IdRazaPersonaje NUMBER(10) PRIMARY KEY,
+    Nombre VARCHAR2(50) NOT NULL
+); en markdown en tablas |Campo|Tamaño|Tipo de dato|Descripción|
+|--|--|--|--|
+Campo	Tamaño	Tipo de dato	Descripción
+IdRazaPersonaje	10	NUMBER	Identificador único de la raza del personaje
+Nombre	50	VARCHAR2	Nombre de la raza del personaje, no puede ser nulo
+
+
+
+
+## Prompt
+Genera la documentación de la entidad correspondiente a:
+CREATE TABLE Personaje (
+  Nombre VARCHAR2(50) NOT NULL,
+  IdPersonaje NUMBER(10) NOT NULL,
+  IdRazaPersonaje NUMBER(10) NOT NULL,
+  CONSTRAINT PK_Personaje PRIMARY KEY (IdPersonaje),
+  CONSTRAINT FK_Personaje_Raza FOREIGN KEY (IdRazaPersonaje) REFERENCES RazaPersonaje (IdRazaPersonaje)
+); en markdown en tablas |Campo|Tamaño|Tipo de dato|Descripción|
+|--|--|--|--|
+Campo	Tamaño	Tipo de dato	Descripción
+Nombre	50	VARCHAR2	Nombre del personaje, no puede ser nulo
+IdPersonaje	10	NUMBER	Identificador único del personaje, no puede ser nulo
+IdRazaPersonaje	10	NUMBER	Identificador único de la raza del personaje, no puede ser nulo
+La tabla Personaje tiene una clave primaria compuesta por el campo IdPersonaje, y también una clave foránea llamada FK_Personaje_Raza que referencia a la tabla RazaPersonaje a través del campo IdRazaPersonaje.
+
+
+
+
+
+## Prompt
+Genera la documentación de la entidad correspondiente a:
+CREATE TABLE Habilidad (
+  Nombre VARCHAR2(50) NOT NULL,
+  Descripcion VARCHAR2(200),
+  Tipo VARCHAR2(20) NOT NULL,
+  IdHabilidad NUMBER(10) NOT NULL,
+  CONSTRAINT PK_Habilidad PRIMARY KEY (IdHabilidad)
+); en markdown en tablas |Campo|Tamaño|Tipo de dato|Descripción|
+|--|--|--|--|
+Campo	Tamaño	Tipo de dato	Descripción
+Nombre	50	VARCHAR2	Nombre de la habilidad, no nulo
+Descripcion	200	VARCHAR2	Descripción detallada de la habilidad
+Tipo	20	VARCHAR2	Tipo de la habilidad, no nulo
+IdHabilidad	10	NUMBER	Identificador único de la habilidad, no nulo y clave primaria
+
+
+
+
+## Prompt
+Genera la documentación de la entidad correspondiente a:
+CREATE TABLE Monstruo (
+  IdMonstruo NUMBER(10) NOT NULL,
+  Descripcion VARCHAR2(200),
+  Nombre VARCHAR2(50) NOT NULL,
+  Nivel NUMBER(3) NOT NULL,
+  IdRazaMonstruo NUMBER(10) NOT NULL,
+  CONSTRAINT PK_Monstruo PRIMARY KEY (IdMonstruo),
+  CONSTRAINT FK_RazaMonstruo FOREIGN KEY (IdRazaMonstruo) REFERENCES RazaMonstruo(IdRazaMonstruo)
+); en markdown en tablas |Campo|Tamaño|Tipo de dato|Descripción|
+|--|--|--|--|
+Campo	Tamaño	Tipo de dato	Descripción
+IdMonstruo		NUMBER(10)	Identificador único del monstruo
+Descripcion	200	VARCHAR2	Descripción del monstruo
+Nombre	50	VARCHAR2	Nombre del monstruo
+Nivel		NUMBER(3)	Nivel del monstruo
+IdRazaMonstruo		NUMBER(10)	Identificador único de la raza del monstruo
+
+
+
+
+## Prompt
+Genera la documentación de la entidad correspondiente a:
+CREATE TABLE Mision (
+    IdMision NUMBER(10) PRIMARY KEY,
+    Nombre VARCHAR2(50) NOT NULL,
+    Recompensa VARCHAR2(100) NOT NULL
+); en markdown en tablas |Campo|Tamaño|Tipo de dato|Descripción|
+|--|--|--|--|
+Campo	Tamaño	Tipo de dato	Descripción
+IdMision	10	NUMBER	Identificador único de la misión
+Nombre	50	VARCHAR2	Nombre de la misión
+Recompensa	100	VARCHAR2	Descripción de la recompensa de la misión
+
+
+
+
+## Prompt
+Genera la documentación de la entidad correspondiente a:
+CREATE TABLE Objetivos (
+    IdObjetivo NUMBER(10) PRIMARY KEY,
+    Nombre VARCHAR2(50) NOT NULL,
+    Descripcion VARCHAR2(100) NOT NULL,
+    Dificultad NUMBER(2) NOT NULL,
+    Progreso NUMBER(3) NOT NULL,
+    Estado VARCHAR2(20) NOT NULL
+); en markdown en tablas |Campo|Tamaño|Tipo de dato|Descripción|
+|--|--|--|--|
+Campo	Tamaño	Tipo de dato	Descripción
+IdObjetivo	10	NUMBER	Identificador único del objetivo
+Nombre	50	VARCHAR2	Nombre del objetivo
+Descripcion	100	VARCHAR2	Descripción detallada del objetivo
+Dificultad	2	NUMBER	Valor numérico que representa la dificultad del objetivo
+Progreso	3	NUMBER	Valor numérico que representa el progreso actual del objetivo
+Estado	20	VARCHAR2	Estado actual del objetivo (por ejemplo: En proceso, Completado, Abandonado)
+
+
+
+
+## Prompt
+Genera la documentación de la entidad correspondiente a:
+CREATE TABLE Clase (
+    IdClase NUMBER(10) PRIMARY KEY,
+    Nombre VARCHAR2(50) NOT NULL
+); en markdown en tablas |Campo|Tamaño|Tipo de dato|Descripción|
+|--|--|--|--|
+Campo	Tamaño	Tipo de dato	Descripción
+IdClase	10	NUMBER	Identificador único de la clase
+Nombre	50	VARCHAR2	Nombre de la clase, no puede ser nulo
+
+
+
+
+## Prompt
+Genera la documentación de la entidad correspondiente a:
+CREATE TABLE Caracteristica (
+    IdCaracteristica NUMBER(10) PRIMARY KEY,
+    Nombre VARCHAR2(50) NOT NULL,
+    Tipo VARCHAR2(50) NOT NULL,
+    Valor NUMBER(10) NOT NULL
+); en markdown en tablas |Campo|Tamaño|Tipo de dato|Descripción|
+|--|--|--|--|
+Campo	Tamaño	Tipo de dato	Descripción
+IdCaracteristica	10	NUMBER	Identificador único de la característica
+Nombre	50	VARCHAR2	Nombre de la característica
+Tipo	50	VARCHAR2	Tipo de la característica
+Valor	10	NUMBER	Valor numérico de la característica
+
+
+
+
+## Prompt
+Genera la documentación de la entidad correspondiente a:
+CREATE TABLE Mascota (
+    IdMascota NUMBER(10) PRIMARY KEY,
+    Nombre VARCHAR2(50) NOT NULL,
+    Tipo VARCHAR2(50) NOT NULL,
+    Nivel NUMBER(10) NOT NULL,
+    IdPersonaje NUMBER(10) NOT NULL,
+    CONSTRAINT fk_mascota_personaje FOREIGN KEY (IdPersonaje)
+        REFERENCES Personaje(IdPersonaje)
+);
+ en markdown en tablas |Campo|Tamaño|Tipo de dato|Descripción|
+|--|--|--|--|
+Campo	Tamaño	Tipo de dato	Descripción
+IdMascota	10	NUMBER	Identificador único de la mascota
+Nombre	50	VARCHAR2	Nombre de la mascota
+Tipo	50	VARCHAR2	Tipo de mascota
+Nivel	10	NUMBER	Nivel de la mascota
+IdPersonaje	10	NUMBER	Identificador único del personaje dueño de la mascota
+FK_mascota_personaje	-	CONSTRAINT	Llave foránea que referencia el Id del personaje dueño de la mascota en la tabla Personaje
+
+
+
+
+## Prompt
+Genera la documentación de la entidad correspondiente a:
+CREATE TABLE Objeto (
+  IdPersonaje NUMBER,
+  Nombre VARCHAR2(50),
+  Descripcion VARCHAR2(200),
+  Tipo VARCHAR2(20),
+  Cantidad NUMBER,
+  CONSTRAINT pk_Objeto PRIMARY KEY (IdPersonaje, Nombre),
+  CONSTRAINT fk_Objeto_Personaje FOREIGN KEY (IdPersonaje) REFERENCES Personaje(IdPersonaje)
+); en markdown en tablas |Campo|Tamaño|Tipo de dato|Descripción|
+|--|--|--|--|
+Campo	Tamaño	Tipo de dato	Descripción
+IdPersonaje	10	NUMBER	Identificador del personaje que posee el objeto
+Nombre	50	VARCHAR2	Nombre del objeto
+Descripcion	200	VARCHAR2	Descripción del objeto
+Tipo	20	VARCHAR2	Tipo de objeto
+Cantidad	-	NUMBER	Cantidad de objetos que posee el personaje
+La tabla Objeto contiene información sobre los objetos que posee cada personaje. El campo IdPersonaje es una clave foránea que hace referencia al identificador del personaje que posee el objeto en la tabla Personaje. El campo Nombre contiene el nombre del objeto, y la descripción de éste se encuentra en el campo Descripcion. El campo Tipo indica el tipo de objeto y el campo Cantidad indica la cantidad de objetos que posee el personaje. La clave primaria está compuesta por los campos IdPersonaje y Nombre, ya que un mismo personaje puede tener varios objetos con el mismo nombre, pero no puede tener dos objetos diferentes con el mismo nombre.
+
+
+
+
+
+## Prompt
+A esta tabla CREATE TABLE Objetivos (
+    IdObjetivo NUMBER(10) PRIMARY KEY,
+    Nombre VARCHAR2(50) NOT NULL,
+    Descripcion VARCHAR2(100) NOT NULL,
+    Dificultad NUMBER(2) NOT NULL,
+    Progreso NUMBER(3) NOT NULL,
+    Estado VARCHAR2(20) in ('No iniciado','En progreso','Completo')
+); le sale el error ORA-00907: missing right parenthesis  podrian explicarme?
+El error ORA-00907 "missing right parenthesis" indica que hay un error en la sintaxis de la instrucción SQL. En este caso, el error puede estar en la definición de la columna "Estado". La sintaxis correcta para definir una columna con valores predefinidos en Oracle es mediante el uso de una restricción "CHECK", en lugar de especificar los valores permitidos directamente en la definición del tipo de datos.
+
+Por lo tanto, la definición correcta de la tabla sería la siguiente:
+
+scss
+Copy code
+CREATE TABLE Objetivos (
+    IdObjetivo NUMBER(10) PRIMARY KEY,
+    Nombre VARCHAR2(50) NOT NULL,
+    Descripcion VARCHAR2(100) NOT NULL,
+    Dificultad NUMBER(2) NOT NULL,
+    Progreso NUMBER(3) NOT NULL,
+    Estado VARCHAR2(20),
+    CONSTRAINT chk_Estado CHECK (Estado IN ('No iniciado','En progreso','Completo'))
+);
+En este caso, se ha añadido una restricción "CHECK" en la definición de la tabla para asegurarse de que el valor de la columna "Estado" sólo puede ser uno de los tres valores permitidos.
+
+
+
+
+
+## Prompt
+Describe la tabla habilidad
+La tabla Habilidad es una entidad del sistema que almacena información sobre las habilidades que tienen los personajes y los monstruos en el juego. La tabla tiene los siguientes campos:
+
+Nombre: un campo de tipo VARCHAR2 con una longitud máxima de 50 caracteres que representa el nombre de la habilidad. Este campo no puede ser nulo.
+Descripcion: un campo de tipo VARCHAR2 con una longitud máxima de 200 caracteres que describe la habilidad. Este campo puede ser nulo.
+Tipo: un campo de tipo VARCHAR2 con una longitud máxima de 20 caracteres que indica el tipo de la habilidad, como "Ataque", "Defensa", "Magia", etc. Este campo no puede ser nulo.
+IdHabilidad: un campo de tipo NUMBER(10) que es la clave primaria de la tabla. Este campo no puede ser nulo.
+La tabla Habilidad almacena información importante sobre las habilidades de los personajes y monstruos, y se utiliza en varias partes del sistema para determinar qué habilidades tienen los personajes y monstruos, qué tipo de habilidades tienen y cómo se utilizan.
+
+
+
+
+
+## Prompt
+Genera la documentación de la entidad correspondiente a:
+CREATE TABLE Clase (
+    IdClase NUMBER(10) PRIMARY KEY,
+    Nombre VARCHAR2(50) NOT NULL
+); en markdown en tablas |Campo|Tamaño|Tipo de dato|Descripción|
+|--|--|--|--|
+Campo	Tamaño	Tipo de dato	Descripción
+IdClase	10	NUMBER	Identificador único de la clase
+Nombre	50	VARCHAR2	Nombre de la clase, no puede ser nulo
