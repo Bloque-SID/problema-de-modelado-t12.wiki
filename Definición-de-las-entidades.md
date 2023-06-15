@@ -1,7 +1,8 @@
 
 |Nombre|Personaje|
+**Hay un error menor en cada tabla de definición de la entidad, un typo que aparece varias veces por el copy-paste**
 |--|--|
-|Definicón|Entidad del jugador |
+|**Definicón**|Entidad del jugador |
 |Tipo|Fundamental|
 
 | Campo | Tamaño | Tipo de dato | Descripción |
