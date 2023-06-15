@@ -1,6 +1,5 @@
-
-|Nombre|Personaje|
 **Hay un error menor en cada tabla de definición de la entidad, un typo que aparece varias veces por el copy-paste**
+|Nombre|Personaje|
 |--|--|
 |**Definicón**|Entidad del jugador |
 |Tipo|Fundamental|
