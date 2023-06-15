@@ -8,7 +8,9 @@
 |-------|--------|--------------|-------------|
 | Nombre | 50     | VARCHAR2     | Nombre del personaje, no puede ser nulo |
 | IdPersonaje | 10 | NUMBER       | Identificador único del personaje, no puede ser nulo |
-| IdRazaPersonaje | 10 | NUMBER   | Identificador único de la raza del personaje, no puede ser nulo |
+| **IdRazaPersonaje** | 10 | NUMBER   | Identificador único de la raza del personaje, no puede ser nulo |
+
+**avillota: el atributo IdRazaPersonaje** no está en el diagrama, parece que será una llave foránea después de la transformación. 
 
 |Nombre|Habilidad|
 |--|--|
@@ -25,15 +27,17 @@
 |Nombre|Objeto|
 |--|--|
 |Definicón|Cosa material inanimada que usa el personaje|
-|Tipo|Fundamental|
+|Tipo|**Fundamental**|
+**avillota: la entidad objeto aparece como débil en el diagrama**
 
 | Campo | Tamaño | Tipo de dato | Descripción |
 | --- | --- | --- | --- |
-| IdPersonaje | 10 | NUMBER | Identificador del personaje que posee el objeto |
+| **IdPersonaje** | 10 | NUMBER | Identificador del personaje que posee el objeto |
 | Nombre | 50 | VARCHAR2 | Nombre del objeto |
 | Descripcion | 200 | VARCHAR2 | Descripción del objeto |
 | Tipo | 20 | VARCHAR2 | Tipo de objeto |
 | Cantidad | - | NUMBER | Cantidad de objetos que posee el personaje |
+**avillota: IdPersonaje es una llave foranea **
 
 |Nombre|Monstruo|
 |--|--|
